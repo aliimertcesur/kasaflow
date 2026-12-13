@@ -1,8 +1,10 @@
 # KasaFlow
 
-[[https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml/badge.svg]](https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml)
-[[https://img.shields.io/badge/License-MIT-teal.svg]](LICENSE)
-[[https://img.shields.io/badge/style-very__good__analysis-B22C89.svg]](https://pub.dev/packages/very_good_analysis)
+<p>
+  <a href="https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml"><img src="https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml/badge.svg" alt="Flutter CI" /></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-teal.svg" alt="License: MIT" /></a>
+  <a href="https://pub.dev/packages/very_good_analysis"><img src="https://img.shields.io/badge/style-very__good__analysis-B22C89.svg" alt="Style: very good analysis" /></a>
+</p>
 
 **KasaFlow** is an offline-first personal finance and budget tracker built with **Flutter**, **Riverpod**, and **Drift (SQLite)** following **Feature-First Clean Architecture**.
 
