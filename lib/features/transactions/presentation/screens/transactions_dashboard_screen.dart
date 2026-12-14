@@ -178,37 +178,39 @@ class _EmptyTransactionsView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return Center(
-      child: Padding(
-        padding: const EdgeInsets.all(24),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            Icon(
-              Icons.account_balance_wallet_outlined,
-              size: 56,
-              color: Theme.of(context).colorScheme.outline,
-            ),
-            const SizedBox(height: 12),
-            Text(
-              'No transactions yet',
-              style: Theme.of(context).textTheme.titleMedium,
-            ),
-            const SizedBox(height: 4),
-            Text(
-              'Tap "Add Transaction" or load sample data to explore charts.',
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                color: Theme.of(context).colorScheme.onSurfaceVariant,
+      child: SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              Icon(
+                Icons.account_balance_wallet_outlined,
+                size: 56,
+                color: Theme.of(context).colorScheme.outline,
               ),
-            ),
-            const SizedBox(height: 16),
-            OutlinedButton.icon(
-              key: const Key('load_sample_data_button'),
-              onPressed: () => unawaited(_seedSampleData(ref)),
-              icon: const Icon(Icons.auto_awesome_rounded, size: 18),
-              label: const Text('Load Sample Data'),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                'No transactions yet',
+                style: Theme.of(context).textTheme.titleMedium,
+              ),
+              const SizedBox(height: 4),
+              Text(
+                'Tap "Add Transaction" or load sample data to explore charts.',
+                textAlign: TextAlign.center,
+                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
+                  color: Theme.of(context).colorScheme.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 16),
+              OutlinedButton.icon(
+                key: const Key('load_sample_data_button'),
+                onPressed: () => unawaited(_seedSampleData(ref)),
+                icon: const Icon(Icons.auto_awesome_rounded, size: 18),
+                label: const Text('Load Sample Data'),
+              ),
+            ],
+          ),
         ),
       ),
     );

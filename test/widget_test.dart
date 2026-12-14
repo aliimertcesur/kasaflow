@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -102,6 +103,15 @@ class _FakeBudgetRepository implements BudgetRepository {
 
 void main() {
   testWidgets('renders empty state and adds a new transaction', (tester) async {
+    tester.view
+      ..physicalSize = const Size(800, 1200)
+      ..devicePixelRatio = 1;
+    addTearDown(() {
+      tester.view
+        ..resetPhysicalSize()
+        ..resetDevicePixelRatio();
+    });
+
     final fakeTxRepo = _FakeTransactionRepository();
     final fakeBudgetRepo = _FakeBudgetRepository();
     addTearDown(fakeTxRepo.dispose);
@@ -146,6 +156,15 @@ void main() {
   testWidgets('loads sample data and navigates across Budgets and Analytics', (
     tester,
   ) async {
+    tester.view
+      ..physicalSize = const Size(800, 1200)
+      ..devicePixelRatio = 1;
+    addTearDown(() {
+      tester.view
+        ..resetPhysicalSize()
+        ..resetDevicePixelRatio();
+    });
+
     final fakeTxRepo = _FakeTransactionRepository();
     final fakeBudgetRepo = _FakeBudgetRepository();
     addTearDown(fakeTxRepo.dispose);
