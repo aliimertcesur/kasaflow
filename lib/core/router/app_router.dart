@@ -1,11 +1,8 @@
 import 'package:go_router/go_router.dart';
-import 'package:kasaflow/features/transactions/presentation/screens/transactions_dashboard_screen.dart';
+import 'package:kasaflow/core/router/home_shell_screen.dart';
 
 final appRouter = GoRouter(
   routes: [
-    GoRoute(
-      path: '/',
-      builder: (context, state) => const TransactionsDashboardScreen(),
-    ),
+    GoRoute(path: '/', builder: (context, state) => const HomeShellScreen()),
   ],
 );

@@ -8,6 +8,12 @@
 
 **KasaFlow** is an offline-first personal finance and budget tracker built with **Flutter**, **Riverpod**, and **Drift (SQLite)** following **Feature-First Clean Architecture**.
 
+## App Preview
+
+| Transactions Dashboard | Monthly Budgets | Spending Analytics (`fl_chart`) |
+| :---: | :---: | :---: |
+| <img src="docs/screenshots/dashboard.heic" width="280" alt="Transactions Dashboard" /> | <img src="docs/screenshots/budgets.heic" width="280" alt="Monthly Budgets" /> | <img src="docs/screenshots/analytics.heic" width="280" alt="Spending Analytics" /> |
+
 ## Key Engineering Highlights
 
 - **Minor-Unit Monetary Precision (`amountInCents`):** Stores all monetary values as integer minor units in SQLite rather than floating-point numbers, preventing IEEE-754 rounding errors across balance aggregations.
@@ -20,17 +26,14 @@
 ```text
 lib/
 ├── core/
-│   ├── database/          # Drift SQLite schema v1 & tables
-│   ├── router/            # Declarative routing with GoRouter
+│   ├── database/          # Drift SQLite schema v1 & platform repository bundle
+│   ├── router/            # GoRouter & 3-tab Material 3 NavigationBar shell
 │   ├── theme/             # Material 3 Light & Dark themes
-│   └── utils/             # Currency & date formatters
+│   └── utils/             # Currency, date formatters & RFC-4180 CSV exporter
 ├── features/
-│   ├── transactions/
-│   │   ├── data/          # DriftTransactionRepository implementation
-│   │   ├── domain/        # Pure entities & TransactionRepository contract
-│   │   └── presentation/  # Riverpod providers, dashboard & bottom sheet
-│   ├── budgets/           # Category budget caps (upcoming)
-│   └── analytics/         # Interactive spending charts (upcoming)
+│   ├── transactions/      # Reactive dashboard, creation sheet & CSV export
+│   ├── budgets/           # Category monthly caps & threshold progress bars
+│   └── analytics/         # Savings rate & fl_chart spending donut breakdown
 └── main.dart
 ```
 
@@ -54,7 +57,7 @@ flutter pub get
 # Generate Drift database code
 dart run build_runner build
 
-# Run static analysis & automated test suite
+# Run static analysis & automated test suite (12 tests)
 flutter analyze
 flutter test
 
@@ -67,9 +70,9 @@ flutter run
 - [x] Feature-First Clean Architecture & GitHub Actions CI pipeline
 - [x] Drift (SQLite) persistence layer & in-memory SQLite unit tests
 - [x] Reactive Net Balance dashboard, transaction creation & deletion flow
-- [ ] Monthly category filter & interactive `fl_chart` spending breakdown
-- [ ] Category budget limits with threshold progress indicators
-- [ ] One-tap CSV transaction export
+- [x] Interactive `fl_chart` category spending breakdown & savings rate
+- [x] Category budget limits with warning/over-limit threshold indicators
+- [x] One-tap RFC-4180 CSV transaction export
 
 ## License
 
