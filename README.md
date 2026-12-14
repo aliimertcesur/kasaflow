@@ -1,6 +1,7 @@
 # KasaFlow
 
 <p>
+  <a href="https://aliimertcesur.github.io/kasaflow/"><img src="https://img.shields.io/badge/Live_Demo-Try_in_Browser-0D9488.svg" alt="Live Demo" /></a>
   <a href="https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml"><img src="https://github.com/aliimertcesur/kasaflow/actions/workflows/ci.yml/badge.svg" alt="Flutter CI" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-teal.svg" alt="License: MIT" /></a>
   <a href="https://pub.dev/packages/very_good_analysis"><img src="https://img.shields.io/badge/style-very__good__analysis-B22C89.svg" alt="Style: very good analysis" /></a>
