@@ -8,7 +8,7 @@ import 'package:kasaflow/features/budgets/domain/entities/category_budget.dart';
 import 'package:kasaflow/features/budgets/presentation/providers/budget_providers.dart';
 import 'package:kasaflow/features/transactions/domain/entities/transaction_category.dart';
 
-const _expenseCategories = [
+const List<TransactionCategory> _expenseCategories = [
   TransactionCategory.food,
   TransactionCategory.housing,
   TransactionCategory.transport,
