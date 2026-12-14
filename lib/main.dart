@@ -7,17 +7,19 @@ void main() {
   runApp(const ProviderScope(child: KasaFlowApp()));
 }
 
-class KasaFlowApp extends StatelessWidget {
+class KasaFlowApp extends ConsumerWidget {
   const KasaFlowApp({super.key});
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
+    final router = ref.watch(appRouterProvider);
+
     return MaterialApp.router(
       title: 'KasaFlow',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.light,
       darkTheme: AppTheme.dark,
-      routerConfig: appRouter,
+      routerConfig: router,
     );
   }
 }
